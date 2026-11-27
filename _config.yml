@@ -1,8 +1,16 @@
-#page title
-page_title                                : Just Expenses             # Automatically populates with app name if not set and if iOS app ID is set. Otherwise enter manually.
+# SEO / site identity
+url                                       : https://zerocodeteam.github.io
+baseurl                                   : /just_expenses
+title                                     : Just Expenses
+lang                                      : en
+page_title                                : Just Expenses – Offline Expense Tracker & Money Manager
+meta_description                          : Free expense manager and spending tracker. Log expenses, income and budget offline, with no account. Charts, CSV reports and dark theme for iOS & Android.
+og_image                                  : assets/screenshot/just-expenses-app-light.jpg
+theme_color                               : "#1d63ea"
 
 # App Info
-ios_app_id                                :                                           # Required. Enter iOS app ID to automatically populate name, price and icons (e.g. 718043190).
+ios_app_id                                : 1373021367
+play_package                              : org.zerocode.justexpenses
 
 appstore_link                             : https://apps.apple.com/us/app/just-expenses-money-manager/id1373021367?itscg=30200&itsct=home_page&mttnsubad=1373021367 # Automatically populates if not set and if iOS app ID is set. Otherwise enter manually.
 playstore_link                            : https://play.google.com/store/apps/details?id=org.zerocode.justexpenses&referrer=utm_source%3Dhome_page # Enter Google Play Store URL.
@@ -12,7 +20,7 @@ playstore_link                            : https://play.google.com/store/apps/d
 app_icon                                  : assets/appicon.png                      # Automatically populates if not set and if iOS app ID is set.  Otherwise enter path to icon file manually.
 app_name                                  : Just Expenses # Automatically populates if not set and if iOS app ID is set.  Otherwise enter manually.
 app_price                                 : Finances made simple # Automatically populates if not set and if iOS app ID is set.  Otherwise enter manually.
-app_description                           : Simple, tile-based ledger system for effortlessly visualizing and controlling your finances.
+app_description                           : Simple, tile-based expense tracker and money manager. Log daily spending, income and wallet balance offline, no account needed, and see where your money goes.
 
 enable_smart_app_banner                   : true                                      # Set to true to show a smart app banner at top of page on mobile devices.
 
@@ -23,11 +31,11 @@ your_name                                 : ZCT Labs
 your_link                                 : mailto:zerocodeteam@gmail.com                     
 your_city                                 : Novi Sad                                
 email_address                             : zerocodeteam@gmail.com
-facebook_username                         : #                                          
+facebook_username                         :                                           
 instagram_username                        : justexpenses_app
-twitter_username                          : #ebaehr
-github_username                           : #emilbaehr
-youtube_username                          : #
+twitter_username                          :
+github_username                           :
+youtube_username                          :
 
 
 
@@ -122,11 +130,16 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - Gemfile
+  - Gemfile.lock
 
 collections:
   pages:
     output: true
     permalink: /:path/
+
+plugins:
+  - jekyll-sitemap
 
 # Markdown rendering
 markdown: kramdown

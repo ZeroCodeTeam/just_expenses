@@ -1,6 +1,8 @@
 ---
 layout: page
 title: Privacy Policy
+seo_title: "Privacy Policy | Just Expenses"
+description: "Privacy policy for the Just Expenses expense tracker app: your financial data stays on your device, with no account and no servers."
 include_in_header: false
 ---
 

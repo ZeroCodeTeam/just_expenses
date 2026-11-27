@@ -1,81 +1,34 @@
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-
-{% assign lightShot = "" %}
-{% assign darkShot = "" %}
-{% assign defaultShot = "" %}
-
+{%- comment -%}
+  The product screenshot is rendered statically as a <picture> in _layouts/default.html
+  (crawlable, no JavaScript). This include only swaps in a video if one is placed in assets/videos/.
+{%- endcomment -%}
+{% assign videoFile = "" %}
+{% assign videoType = "" %}
 {% for file in site.static_files %}
-    {% if file.path contains 'assets/screenshot/' %}
-        {% if file.name contains 'light-' %}
-            {% assign lightShot = file.path %}
-        {% elsif file.name contains 'dark-' %}
-            {% assign darkShot = file.path %}
-        {% else %}
-            {% assign defaultShot = file.path %}
-        {% endif %}
-    {% elsif file.path contains 'assets/videos/' %}
-        {% unless file.path contains 'assets/videos/Place-video-files-here.txt' %}
-            <script>
-                $(function() {
-                    $(".iphoneScreen").addClass("hidden");
-                    console.log("remove screenshot");
-                });
-            </script>
-        {% endunless %}
+    {% if file.path contains 'assets/videos/' %}
         {% if file.extname == ".mov" or file.extname == ".mp4" %}
-            <script>
-                $(function() {
-                    $(".videoContainer").removeClass("hidden");
-                    $(".screenvideo").append('<source src="{{ site.github.baseurl }}{{ file.path }}" type="video/mp4">');
-                    console.log("{{ file.path }}");
-                });
-            </script>
+            {% assign videoFile = file.path %}{% assign videoType = "video/mp4" %}
         {% elsif file.extname == ".ogg" %}
-            <script>
-                $(function() {
-                    $(".videoContainer").removeClass("hidden");
-                    $(".screenvideo").append('<source src="{{ site.github.baseurl }}{{ file.path }}" type="video/ogg">');
-                    console.log("{{ file.path }}");
-                });
-            </script>
+            {% assign videoFile = file.path %}{% assign videoType = "video/ogg" %}
         {% elsif file.extname == ".webm" %}
-        <script>
-            $(function() {
-                $(".videoContainer").removeClass("hidden");
-                $(".screenvideo").append('<source src="{{ site.github.baseurl }}{{ file.path }}" type="video/webm">');
-                console.log("{{ file.path }}");
-            });
-        </script>
+            {% assign videoFile = file.path %}{% assign videoType = "video/webm" %}
         {% endif %}
     {% endif %}
 {% endfor %}
 
-{% if lightShot != "" or darkShot != "" or defaultShot != "" %}
-    <script>
-        $(function() {
-            var baseurl = "{{ site.github.baseurl }}";
-            var lightShot = "{{ lightShot }}";
-            var darkShot = "{{ darkShot }}";
-            var defaultShot = "{{ defaultShot }}";
-
-            function pickShot(isDark) {
-                var path = isDark
-                    ? (darkShot || defaultShot || lightShot)
-                    : (lightShot || defaultShot || darkShot);
-                if (!path) return;
-                $(".iphoneScreen").attr('src', baseurl + path);
-                $(".iphoneScreen").removeClass("hidden");
-                console.log(path);
-            }
-
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            pickShot(mq.matches);
-
-            if (mq.addEventListener) {
-                mq.addEventListener('change', function(e) { pickShot(e.matches); });
-            } else if (mq.addListener) {
-                mq.addListener(function(e) { pickShot(e.matches); });
-            }
-        });
-    </script>
+{% if videoFile != "" %}
+<script>
+    (function () {
+        var shot = document.querySelector(".iphonePreview picture");
+        var box = document.querySelector(".videoContainer");
+        var video = document.querySelector(".screenvideo");
+        if (!box || !video) return;
+        if (shot) shot.classList.add("hidden");
+        var source = document.createElement("source");
+        source.src = "{{ videoFile | relative_url }}";
+        source.type = "{{ videoType }}";
+        video.appendChild(source);
+        box.classList.remove("hidden");
+    })();
+</script>
 {% endif %}

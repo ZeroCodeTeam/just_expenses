@@ -9,9 +9,9 @@
 				</defs>
 			</svg>
 			{% if page.url != '/' %} 
-			<a href="../index.html" target="_self"><img class="headerIcon" src="../assets/appicon.png"></a> 
+			<a href="{{ '/' | relative_url }}" target="_self"><img class="headerIcon" src="{{ '/assets/appicon.png' | relative_url }}" width="50" height="50" alt="Just Expenses home"></a> 
 			{% else %} 
-			<img class="headerIcon" src="{{ site.app_icon }}"> 
+			<img class="headerIcon" src="{{ site.app_icon | relative_url }}" width="50" height="50" alt="Just Expenses app icon"> 
 			{% endif %}
 			<div class="divider"></div>
 		</div>

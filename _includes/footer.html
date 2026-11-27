@@ -5,46 +5,46 @@
 	<div class="footerIcons">
 
 		{% if site.instagram_username %}
-			<a href="https://instagram.com/{{ site.instagram_username }}">
+			<a href="https://instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener" aria-label="Just Expenses on Instagram">
 				<span class="fa-stack fa-1x">
-					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-					<i class="socialIconTop fab fa-instagram fa-stack-1x"></i>
+					<i class="socialIconBack fas fa-circle fa-stack-2x" aria-hidden="true"></i>
+					<i class="socialIconTop fab fa-instagram fa-stack-1x" aria-hidden="true"></i>
 				</span>
 			</a>
 		{% endif %}
 
 		{% if site.facebook_username %}
-			<a href="https://facebook.com/{{ site.facebook_username }}">
+			<a href="https://facebook.com/{{ site.facebook_username }}" target="_blank" rel="noopener" aria-label="Facebook">
 				<span class="fa-stack fa-1x">
-					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-					<i class="socialIconTop fab fa-facebook fa-stack-1x"></i>
+					<i class="socialIconBack fas fa-circle fa-stack-2x" aria-hidden="true"></i>
+					<i class="socialIconTop fab fa-facebook fa-stack-1x" aria-hidden="true"></i>
 				</span>
 			</a>
 		{% endif %}
 
 		{% if site.twitter_username %}
-			<a href="https://twitter.com/{{ site.twitter_username }}">
+			<a href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener" aria-label="Twitter">
 				<span class="fa-stack fa-1x">
-					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-					<i class="socialIconTop fab fa-twitter fa-stack-1x"></i>
+					<i class="socialIconBack fas fa-circle fa-stack-2x" aria-hidden="true"></i>
+					<i class="socialIconTop fab fa-twitter fa-stack-1x" aria-hidden="true"></i>
 				</span>
 			</a>
 		{% endif %}
 
 		{% if site.github_username %}
-			<a href="https://github.com/{{ site.github_username }}">
+			<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub">
 				<span class="fa-stack fa-1x">
-					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-					<i class="socialIconTop fab fa-github fa-stack-1x"></i>
+					<i class="socialIconBack fas fa-circle fa-stack-2x" aria-hidden="true"></i>
+					<i class="socialIconTop fab fa-github fa-stack-1x" aria-hidden="true"></i>
 				</span>
 			</a>
 		{% endif %}
 
 		{% if site.email_address %}
-			<a href="mailto:{{ site.email_address }}">
+			<a href="mailto:{{ site.email_address }}" aria-label="Email Just Expenses support">
 				<span class="fa-stack fa-1x">
-					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-					<i class="socialIconTop fas fa-envelope fa-stack-1x"></i>
+					<i class="socialIconBack fas fa-circle fa-stack-2x" aria-hidden="true"></i>
+					<i class="socialIconTop fas fa-envelope fa-stack-1x" aria-hidden="true"></i>
 				</span>
 			</a>
 		{% endif %}
@@ -52,7 +52,7 @@
 	</div>
 	<div class="footerLinks">
 		{% for page in site.pages %}
-			<a href="{{ page.url | relative_url }}" target="_self">{{ page.title }}</a>
+			{% if page.title and page.url != "/404.html" %}<a href="{{ page.url | relative_url }}" target="_self">{{ page.title }}</a>{% endif %}
 		{% endfor %}
 		{% if site.presskit_download_link %}
 			<a href="{{ site.presskit_download_link }}">Press Kit</a>

@@ -1,7 +1,18 @@
 ---
 layout: page
 title: FAQ
+seo_title: "FAQ: Data Privacy, Offline Use & Deleting Your Data | Just Expenses"
+description: "Answers about Just Expenses: how to delete your data, whether data is stored remotely, if an account is required and whether your financial data is shared."
 include_in_header: false
+faq:
+  - q: "How can I delete my data?"
+    a: "All data is stored only on your device. To delete it, clear the app's storage in your phone's Settings (Apps > Just Expenses > Storage > Clear Data) or uninstall the app."
+  - q: "Is any of my data stored remotely?"
+    a: "No. Everything you enter, such as expenses, income or balances, is stored only on your device. The app does not sync with any cloud service or external server by default."
+  - q: "Do I need to create an account to use the app?"
+    a: "No. You can use Just Expenses without signing up, logging in, or providing personal information."
+  - q: "Is my financial data shared with third parties?"
+    a: "No. Your financial data is never shared with third parties because it is not collected in the first place. Everything is stored locally on your device."
 ---
 
 # FAQ

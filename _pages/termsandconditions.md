@@ -1,6 +1,8 @@
 ---
 layout: page
 title: Terms & Conditions
+seo_title: "Terms & Conditions | Just Expenses"
+description: "Terms and conditions for using the Just Expenses expense tracker and money manager app by ZCT Labs."
 include_in_header: false
 ---
 # Terms & Conditions

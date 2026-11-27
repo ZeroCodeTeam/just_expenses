@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en">
 
 {% include head.html %}
 
 <body>
-    <div class="imageWrapper">
+    <main class="imageWrapper">
             <div class="headerBackground">
                 <div class="container homeContainer">
                     <div class="iphonePreview">
@@ -20,7 +20,10 @@
                             </video>
                         </div>  
                         
-                        <img class="iphoneScreen hidden" src="" alt="">
+                        <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/screenshot/just-expenses-app-dark.jpg' | relative_url }}">
+                            <img class="iphoneScreen" src="{{ '/assets/screenshot/just-expenses-app-light.jpg' | relative_url }}" width="349" height="756" fetchpriority="high" alt="Just Expenses app screen with tiles for expenses, income and wallet balance, plus spending charts by category">
+                        </picture>
 
                         {% include screencontent.html %}
 
@@ -34,7 +37,7 @@
                                     </clipPath>
                                 </defs>
                             </svg>
-                            <img class="appIconLarge" src="{{ site.app_icon }}">
+                            <img class="appIconLarge" src="{{ site.app_icon | relative_url }}" width="120" height="120" alt="Just Expenses app icon">
                         </div>
                         <div class="appNamePriceContainer">
                             <h1 class="appName">
@@ -51,22 +54,21 @@
                         </div>
                         <div class="downloadButtonsContainer">
                             <div class="qrDownload">
-                                <img class="qrCode" src="assets/download-qr.svg" alt="QR code linking to the app download page">
+                                <img class="qrCode" src="{{ '/assets/download-qr.svg' | relative_url }}" loading="lazy" alt="QR code linking to the app download page">
                                 <p class="qrTitle">Scan to download</p>
                             </div>
                             <div class="storeBadges">
                                 {% if site.playstore_link %}
-                                    <a class="playStoreLink" href="{{site.playstore_link}}"><img class="playStore" src="assets/playstore.png" alt="Get it on Google Play"></a>
+                                    <a class="playStoreLink" href="{{site.playstore_link}}" target="_blank" rel="noopener"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" width="253" height="75" alt="Get Just Expenses on Google Play"></a>
                                 {% endif %}
-                                <a class="appStoreLink" href="{{site.appstore_link}}"><img class="appStore" src="assets/appstore.png" alt="Download on the App Store"></a>
+                                <a class="appStoreLink" href="{{site.appstore_link}}" target="_blank" rel="noopener"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" width="255" height="75" alt="Download Just Expenses on the App Store"></a>
                             </div>
                         </div>
                     </div>
                     {% include features.html %}
                     {% include footer.html %}
-                    {% include appstoreimages.html %}
                 </div>
             </div>
-        </div>
+        </main>
 </body>
 </html>
